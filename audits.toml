@@ -6791,6 +6791,13 @@ aggregated-from = [
 ]
 
 [[audits.mutex-traits]]
+who = "Jerry Xie <jerryxie@microsoft.com>"
+criteria = "safe-to-deploy"
+version = "1.0.1"
+notes = "Full audit. Trait-only crate (161 lines): no dependencies, no build script, no proc macros, no std/FFI/IO imports. Unsafe is limited to the unsafe ScopedRawMutex/RawMutex trait contracts, a blanket ScopedRawMutex impl for RawMutex that relies on RawMutex's exclusivity contract, and a drop guard that calls unlock() only after a successful lock()/try_lock(), which is sound. Assisted-by: copilot-cli:claude-opus-5.5 cargo-vet"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embassy-imxrt/refs/heads/main/supply-chain/audits.toml"
+
+[[audits.mutex-traits]]
 who = "Felipe Balbi <felipe@balbi.sh>"
 criteria = "safe-to-run"
 version = "1.0.1"
